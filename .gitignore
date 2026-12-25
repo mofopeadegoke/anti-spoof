@@ -23,3 +23,6 @@ features/
 .coverage
 htmlcov/
 outputs/app_log.txt
+
+# app package (built from the files above)
+*_App.zip

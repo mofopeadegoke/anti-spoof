@@ -1,5 +1,5 @@
 """Fills the IJPRAI Word template (docs/template_converted.docx, converted from docs/template.dot)
-with the project report -> docs/report.docx.  Uses the template's own styles.
+with the project report -> docs/22606647_Face_Anti-Spoofing_Report.docx.  Uses the template's own styles.
 
 Run:  .venv-gpu\\Scripts\\python docs/build_report.py
 """
@@ -1073,6 +1073,6 @@ for kk in ORDER:
 unused = [kk for kk in REFS if kk not in ORDER]
 assert not unused, f"unused references: {unused}"
 
-out = DOCS / "report.docx"
+out = DOCS / "22606647_Face_Anti-Spoofing_Report.docx"
 doc.save(out)
 print(f"saved {out}  ({FIG_N[0]} figures, {TAB_N[0]} tables, {len(ORDER)} references)")

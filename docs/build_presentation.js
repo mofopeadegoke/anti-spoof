@@ -1,4 +1,4 @@
-// Builds docs/presentation.pptx: the project told through its software development life cycle.
+// Builds docs/22606647_Face_Anti-Spoofing_Presentation.pptx: the project told through its software development life cycle.
 // Run (pptxgenjs installed in the scratchpad "deck" folder):
 //   set NODE_PATH=<scratchpad>\deck\node_modules  &&  node docs/build_presentation.js
 const path = require("path");
@@ -904,7 +904,7 @@ section("Conclusion");
 }
 
 (async () => {
-  const out = path.join(ROOT, "docs", process.env.DECK_NAME || "presentation.pptx");
+  const out = path.join(ROOT, "docs", process.env.DECK_NAME || "22606647_Face_Anti-Spoofing_Presentation.pptx");
   await pres.writeFile({ fileName: out });
   await applyTheme(out, THEME);
   console.log("saved", out);
