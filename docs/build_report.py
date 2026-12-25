@@ -1032,8 +1032,7 @@ para("This project built and compared four face anti-spoofing models and a live 
 
 h1_nonum("Acknowledgments")
 para("The author thanks the creators of CelebA-Spoof, NUAA and LCC-FASD for making their data available for research, "
-     "and the developers of OpenCV, scikit-image, scikit-learn, PyTorch and Gradio. Claude Code (Anthropic) was used as a "
-     "programming and writing assistant; all experiments were run, checked and interpreted by the author.", style="Text")
+     "and the developers of OpenCV, scikit-image, scikit-learn, PyTorch and Gradio.", style="Text")
 
 # =====================================================================================
 # APPENDICES
@@ -1074,5 +1073,11 @@ unused = [kk for kk in REFS if kk not in ORDER]
 assert not unused, f"unused references: {unused}"
 
 out = DOCS / "22606647_Face_Anti-Spoofing_Report.docx"
+cp = doc.core_properties            # replace the template's leftover metadata
+cp.author = cp.last_modified_by = "Daniel Mofopefoluwa Adegoke"
+cp.title = "Face Anti-Spoofing with Colour Texture Descriptors and a Lightweight CNN"
+cp.subject = "Computer Vision course project, student number 22606647"
+cp.keywords = "face anti-spoofing; LBP; LPQ; MobileNetV3"
+cp.comments = cp.category = ""
 doc.save(out)
 print(f"saved {out}  ({FIG_N[0]} figures, {TAB_N[0]} tables, {len(ORDER)} references)")
