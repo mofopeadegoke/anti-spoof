@@ -1,0 +1,9 @@
+[run]
+source = src, .
+omit =
+    src/*_backup.py
+    app_v5_backup.py
+    tests/*
+    docs/*
+    notebooks/*
+    .venv-gpu/*

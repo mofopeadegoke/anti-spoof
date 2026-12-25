@@ -1,0 +1,15 @@
+attack,level,n,Gray LBP + SVM,Color LBP + SVM,CNN (MobileNetV3)
+1. Photo,type,200,0.405,0.085,0.04
+2. Poster,type,200,0.55,0.02,0.08
+3. A4,type,200,0.44,0.055,0.18
+4. Face mask,type,200,0.265,0.02,0.0
+5. Upper-body mask,type,200,0.23,0.005,0.01
+6. Region mask,type,200,0.125,0.04,0.005
+7. PC,type,200,0.54,0.175,0.345
+8. Pad,type,200,0.41,0.08,0.05
+9. Phone,type,200,0.165,0.02,0.025
+10. 3D mask,type,200,0.46,0.085,0.005
+Prints (1-3),group,600,0.465,0.0533,0.1
+Paper masks (4-6),group,600,0.2067,0.0217,0.005
+Screens (7-9),group,600,0.3717,0.0917,0.14
+3D mask (10),group,200,0.46,0.085,0.005

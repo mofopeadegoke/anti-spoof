@@ -1,0 +1,40 @@
+device: NVIDIA GeForce RTX 5060 Laptop GPU | torch 2.14.1+cu130
+[ WARN:8@34.062] global net_impl_backend.cpp:388 setPreferableTarget Targets are not supported by the new graph engine for now
+  full_train: face detection 0/21391 (25s)
+  full_train: face detection 2000/21391 (60s)
+  full_train: face detection 4000/21391 (87s)
+  full_train: face detection 6000/21391 (113s)
+  full_train: face detection 8000/21391 (162s)
+  full_train: face detection 10000/21391 (240s)
+  full_train: face detection 12000/21391 (315s)
+  full_train: face detection 14000/21391 (399s)
+  full_train: face detection 16000/21391 (471s)
+  full_train: face detection 18000/21391 (543s)
+  full_train: face detection 20000/21391 (611s)
+full_train: cached 35683 / 35825 faces in 665s
+  full_val: face detection 0/2399 (4s)
+  full_val: face detection 2000/2399 (66s)
+full_val: cached 3960 / 3965 faces in 77s
+test: using cache (11603, 224, 224, 3), 11603 faces found
+train:  35683 faces (11609 real, 24074 spoof) | celeba 7210/7224, lcc 1395/11910, nuaa 3004/4940
+val  :   3960 faces (1133 real, 2827 spoof) | celeba 790/776, lcc 153/1456, nuaa 190/595
+test :  11603 faces (4298 real, 7305 spoof) | celeba 2000/2000, lcc 387/3331, nuaa 1911/1974
+300 training batches per epoch
+epoch 1/12  train loss 0.2173  val acc 0.9604  val HTER 0.0396  val AUC 0.9937  (224s)  <- best, saved
+epoch 2/12  train loss 0.1100  val acc 0.9680  val HTER 0.0320  val AUC 0.9959  (125s)  <- best, saved
+epoch 3/12  train loss 0.0838  val acc 0.9705  val HTER 0.0295  val AUC 0.9963  (121s)  <- best, saved
+epoch 4/12  train loss 0.0647  val acc 0.9726  val HTER 0.0274  val AUC 0.9968  (121s)  <- best, saved
+epoch 5/12  train loss 0.0578  val acc 0.9719  val HTER 0.0281  val AUC 0.9958  (45s)
+epoch 6/12  train loss 0.0488  val acc 0.9723  val HTER 0.0277  val AUC 0.9965  (43s)
+epoch 7/12  train loss 0.0432  val acc 0.9780  val HTER 0.0220  val AUC 0.9971  (84s)  <- best, saved
+epoch 8/12  train loss 0.0364  val acc 0.9771  val HTER 0.0229  val AUC 0.9978  (116s)
+epoch 9/12  train loss 0.0355  val acc 0.9770  val HTER 0.0230  val AUC 0.9980  (120s)
+epoch 10/12  train loss 0.0333  val acc 0.9767  val HTER 0.0233  val AUC 0.9979  (120s)
+epoch 11/12  train loss 0.0339  val acc 0.9764  val HTER 0.0236  val AUC 0.9977  (78s)
+epoch 12/12  train loss 0.0302  val acc 0.9753  val HTER 0.0247  val AUC 0.9977  (50s)
+
+best epoch 7, threshold 0.2787 (chosen on validation)
+TEST lcc    : acc 0.9669  FAR 0.0291  FRR 0.0672  HTER 0.0482  AUC 0.9919
+TEST nuaa   : acc 0.9897  FAR 0.0061  FRR 0.0147  HTER 0.0104  AUC 0.9995
+TEST celeba : acc 0.9087  FAR 0.1525  FRR 0.0300  HTER 0.0912  AUC 0.9785
+Saved models/cnn_mobilenetv3.pt, models/cnn_threshold.json, outputs/cnn_test_scores.csv, outputs/cnn_training_curve.png

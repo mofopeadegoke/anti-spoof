@@ -1,0 +1,11 @@
+{
+  "threshold": 0.448788583278656,
+  "best_epoch": 8,
+  "val_hter": 0.023920425624677846,
+  "val_far": 0.02392672863828582,
+  "val_frr": 0.023914122611069875,
+  "val_acc": 0.976079574375322,
+  "val_auc": 0.9977733071469779,
+  "training_data": "all training images of CelebA-Spoof, NUAA, LCC-FASD; sampled 25/35/40%, webcam-style augmentation, detail limited to 112 px",
+  "note": "predict SPOOF if P(spoof) >= threshold"
+}

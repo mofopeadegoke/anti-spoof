@@ -1,0 +1,25 @@
+data/
+features/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+debug/
+webcam_data/
+.venv-gpu/
+.pip-cache/
+
+# local face crops for box checks (dataset images) - never commit
+outputs/crop_check/
+outputs/box_check/
+
+# old model versions (large; results are kept in outputs/v*/ and the report)
+models/v*/
+models/gray_svm.joblib
+models/color_svm.joblib
+features/
+
+# test / tool caches
+.pytest_cache/
+.coverage
+htmlcov/
+outputs/app_log.txt

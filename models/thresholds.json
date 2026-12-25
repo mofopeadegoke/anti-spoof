@@ -1,0 +1,42 @@
+{
+  "gray_lbp": {
+    "threshold": 0.5989885076463827,
+    "best_params": {
+      "C": 1,
+      "gamma": "scale"
+    },
+    "cv_auc": 0.8269961184714515,
+    "cv_hter": 0.27091920624366056,
+    "note": "predict SPOOF if P(spoof) >= threshold"
+  },
+  "color_lbp": {
+    "threshold": 0.626809457011286,
+    "best_params": {
+      "C": 10,
+      "gamma": "scale"
+    },
+    "cv_auc": 0.9555571287380661,
+    "cv_hter": 0.11299072414154435,
+    "note": "predict SPOOF if P(spoof) >= threshold"
+  },
+  "color_lpq": {
+    "threshold": 0.6689518640679961,
+    "best_params": {
+      "C": 10,
+      "gamma": "scale"
+    },
+    "cv_auc": 0.9386847543675767,
+    "cv_hter": 0.14282015258572717,
+    "note": "predict SPOOF if P(spoof) >= threshold"
+  },
+  "fusion": {
+    "threshold": 0.5976457256464649,
+    "members": [
+      "color_lbp",
+      "color_lpq"
+    ],
+    "cv_hter": 0.10511381164231726,
+    "cv_auc": 0.9579792613023742,
+    "note": "P(spoof) = mean of the members' P(spoof); SPOOF if >= threshold"
+  }
+}

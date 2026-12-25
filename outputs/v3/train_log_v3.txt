@@ -1,0 +1,28 @@
+
+===== GRAY LBP  X=(32000, 59) =====
+grid search: 847s
+  C=1    gamma=scale  CV AUC=0.7669 (+/- 0.0023)
+  C=1    gamma=0.01   CV AUC=0.7656 (+/- 0.0023)
+  C=10   gamma=0.01   CV AUC=0.7554 (+/- 0.0036)
+  C=10   gamma=scale  CV AUC=0.7373 (+/- 0.0029)
+  C=100  gamma=0.01   CV AUC=0.7069 (+/- 0.0039)
+  C=100  gamma=scale  CV AUC=0.6983 (+/- 0.0031)
+best params: {'C': 1, 'gamma': 'scale'}   best CV AUC: 0.7669
+CV probabilities: 98s   AUC=0.7668
+threshold (EER point) = 0.5000   CV FAR=0.3017 FRR=0.3070 HTER=0.3043 Acc=0.6957
+final fit: 166s  -> models/gray_svm.joblib  (22560 support vectors)
+
+===== COLOR LBP  X=(32000, 354) =====
+grid search: 1834s
+  C=1    gamma=scale  CV AUC=0.8697 (+/- 0.0015)
+  C=10   gamma=scale  CV AUC=0.8658 (+/- 0.0021)
+  C=100  gamma=scale  CV AUC=0.8654 (+/- 0.0023)
+  C=10   gamma=0.01   CV AUC=0.8614 (+/- 0.0016)
+  C=100  gamma=0.01   CV AUC=0.8614 (+/- 0.0016)
+  C=1    gamma=0.01   CV AUC=0.8545 (+/- 0.0026)
+best params: {'C': 1, 'gamma': 'scale'}   best CV AUC: 0.8697
+CV probabilities: 552s   AUC=0.8696
+threshold (EER point) = 0.5193   CV FAR=0.2159 FRR=0.2157 HTER=0.2158 Acc=0.7842
+final fit: 1245s  -> models/color_svm.joblib  (19020 support vectors)
+
+Saved models/thresholds.json

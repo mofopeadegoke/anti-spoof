@@ -1,0 +1,50 @@
+Training set: 7744 faces (3877 real, 3867 spoof), 2881 people/groups
+label    real  spoof
+dataset             
+celeba    970    970
+lcc      1548   1538
+nuaa     1359   1359
+
+===== gray_lbp  X=(7744, 118) =====
+grid search: 10s
+  C=1    gamma=scale  CV AUC=0.8270 (+/- 0.0325)
+  C=1    gamma=0.01   CV AUC=0.8248 (+/- 0.0341)
+  C=10   gamma=scale  CV AUC=0.7899 (+/- 0.0549)
+  C=10   gamma=0.01   CV AUC=0.7865 (+/- 0.0535)
+  C=100  gamma=0.01   CV AUC=0.7797 (+/- 0.0544)
+  C=100  gamma=scale  CV AUC=0.7757 (+/- 0.0551)
+best params: {'C': 1, 'gamma': 'scale'}   best CV AUC: 0.8270
+CV probabilities: 15s
+gray_lbp: CV AUC=0.8101  threshold (EER point) = 0.5990  CV FAR=0.2708 FRR=0.2711 HTER=0.2709 Acc=0.7291
+final fit: 13s  -> models/gray_lbp_svm.joblib  (3847 support vectors)
+
+===== color_lbp  X=(7744, 708) =====
+grid search: 55s
+  C=10   gamma=scale  CV AUC=0.9556 (+/- 0.0060)
+  C=100  gamma=scale  CV AUC=0.9556 (+/- 0.0060)
+  C=1    gamma=scale  CV AUC=0.9486 (+/- 0.0032)
+  C=10   gamma=0.01   CV AUC=0.8991 (+/- 0.0181)
+  C=100  gamma=0.01   CV AUC=0.8991 (+/- 0.0181)
+  C=1    gamma=0.01   CV AUC=0.8967 (+/- 0.0193)
+best params: {'C': 10, 'gamma': 'scale'}   best CV AUC: 0.9556
+CV probabilities: 36s
+color_lbp: CV AUC=0.9532  threshold (EER point) = 0.6268  CV FAR=0.1130 FRR=0.1130 HTER=0.1130 Acc=0.8870
+final fit: 81s  -> models/color_lbp_svm.joblib  (3129 support vectors)
+
+===== color_lpq  X=(7744, 1536) =====
+grid search: 179s
+  C=10   gamma=scale  CV AUC=0.9387 (+/- 0.0056)
+  C=100  gamma=scale  CV AUC=0.9387 (+/- 0.0056)
+  C=1    gamma=scale  CV AUC=0.9308 (+/- 0.0083)
+  C=1    gamma=0.01   CV AUC=0.8487 (+/- 0.0243)
+  C=10   gamma=0.01   CV AUC=0.8487 (+/- 0.0243)
+  C=100  gamma=0.01   CV AUC=0.8487 (+/- 0.0243)
+best params: {'C': 10, 'gamma': 'scale'}   best CV AUC: 0.9387
+CV probabilities: 205s
+color_lpq: CV AUC=0.9327  threshold (EER point) = 0.6690  CV FAR=0.1427 FRR=0.1429 HTER=0.1428 Acc=0.8572
+final fit: 301s  -> models/color_lpq_svm.joblib  (4308 support vectors)
+
+===== fusion: average of color_lbp and color_lpq =====
+fusion: CV AUC=0.9580  threshold (EER point) = 0.5976  CV FAR=0.1052 FRR=0.1050 HTER=0.1051 Acc=0.8949
+
+Saved models/thresholds.json and features/train_cv_probs.csv

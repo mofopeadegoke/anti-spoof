@@ -1,0 +1,22 @@
+device: NVIDIA GeForce RTX 5060 Laptop GPU | torch 2.14.1+cu130
+train:   6578 faces (3202 real, 3376 spoof) | celeba 871/867, lcc 1287/1298, nuaa 1044/1211
+val  :   1166 faces (675 real, 491 spoof) | celeba 99/103, lcc 261/240, nuaa 315/148
+test :  11603 faces (4298 real, 7305 spoof) | celeba 2000/2000, lcc 387/3331, nuaa 1911/1974
+train: using cache (6578, 224, 224, 3)
+val: using cache (1166, 224, 224, 3)
+test: using cache (11603, 224, 224, 3)
+102 training batches per epoch
+epoch 1/8  train loss 0.3014  val acc 0.9305  val HTER 0.0692  val AUC 0.9789  (87s)  <- best, saved
+epoch 2/8  train loss 0.1112  val acc 0.9554  val HTER 0.0446  val AUC 0.9926  (24s)  <- best, saved
+epoch 3/8  train loss 0.0733  val acc 0.9528  val HTER 0.0471  val AUC 0.9932  (22s)
+epoch 4/8  train loss 0.0611  val acc 0.9545  val HTER 0.0454  val AUC 0.9930  (22s)
+epoch 5/8  train loss 0.0426  val acc 0.9648  val HTER 0.0354  val AUC 0.9937  (23s)  <- best, saved
+epoch 6/8  train loss 0.0323  val acc 0.9588  val HTER 0.0411  val AUC 0.9946  (23s)
+epoch 7/8  train loss 0.0339  val acc 0.9631  val HTER 0.0368  val AUC 0.9943  (23s)
+epoch 8/8  train loss 0.0348  val acc 0.9631  val HTER 0.0368  val AUC 0.9943  (23s)
+
+best epoch 5, threshold 0.1193 (chosen on validation)
+TEST lcc    : acc 0.9204  FAR 0.0775  FRR 0.0982  HTER 0.0878  AUC 0.9787
+TEST nuaa   : acc 0.9336  FAR 0.0410  FRR 0.0926  HTER 0.0668  AUC 0.9871
+TEST celeba : acc 0.8798  FAR 0.1780  FRR 0.0625  HTER 0.1202  AUC 0.9571
+Saved models/cnn_mobilenetv3.pt, models/cnn_threshold.json, outputs/cnn_test_scores.csv, outputs/cnn_training_curve.png

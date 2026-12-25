@@ -1,0 +1,26 @@
+device: NVIDIA GeForce RTX 5060 Laptop GPU | torch 2.14.1+cu130
+full_train: using cache (35825, 224, 224, 3), 35683 faces found
+full_val: using cache (3965, 224, 224, 3), 3960 faces found
+test: using cache (11603, 224, 224, 3), 11603 faces found
+train:  35683 faces (11609 real, 24074 spoof) | celeba 7210/7224, lcc 1395/11910, nuaa 3004/4940
+val  :   3960 faces (1133 real, 2827 spoof) | celeba 790/776, lcc 153/1456, nuaa 190/595
+test :  11603 faces (4298 real, 7305 spoof) | celeba 2000/2000, lcc 387/3331, nuaa 1911/1974
+300 training batches per epoch
+epoch 1/12  train loss 0.2424  val acc 0.9401  val HTER 0.0599  val AUC 0.9874  (91s)  <- best, saved
+epoch 2/12  train loss 0.1344  val acc 0.9604  val HTER 0.0396  val AUC 0.9930  (46s)  <- best, saved
+epoch 3/12  train loss 0.0990  val acc 0.9598  val HTER 0.0402  val AUC 0.9937  (45s)
+epoch 4/12  train loss 0.0775  val acc 0.9616  val HTER 0.0384  val AUC 0.9948  (45s)  <- best, saved
+epoch 5/12  train loss 0.0672  val acc 0.9617  val HTER 0.0383  val AUC 0.9933  (47s)  <- best, saved
+epoch 6/12  train loss 0.0605  val acc 0.9716  val HTER 0.0284  val AUC 0.9967  (51s)  <- best, saved
+epoch 7/12  train loss 0.0522  val acc 0.9731  val HTER 0.0269  val AUC 0.9966  (48s)  <- best, saved
+epoch 8/12  train loss 0.0463  val acc 0.9761  val HTER 0.0239  val AUC 0.9978  (46s)  <- best, saved
+epoch 9/12  train loss 0.0465  val acc 0.9748  val HTER 0.0252  val AUC 0.9978  (46s)
+epoch 10/12  train loss 0.0413  val acc 0.9751  val HTER 0.0249  val AUC 0.9978  (48s)
+epoch 11/12  train loss 0.0437  val acc 0.9742  val HTER 0.0258  val AUC 0.9977  (49s)
+epoch 12/12  train loss 0.0415  val acc 0.9749  val HTER 0.0251  val AUC 0.9978  (42s)
+
+best epoch 8, threshold 0.4488 (chosen on validation)
+TEST lcc    : acc 0.9424  FAR 0.0534  FRR 0.0930  HTER 0.0732  AUC 0.9829
+TEST nuaa   : acc 0.9627  FAR 0.0010  FRR 0.0748  HTER 0.0379  AUC 0.9995
+TEST celeba : acc 0.8842  FAR 0.1910  FRR 0.0405  HTER 0.1158  AUC 0.9723
+Saved models/cnn_mobilenetv3.pt, models/cnn_threshold.json, outputs/cnn_test_scores.csv, outputs/cnn_training_curve.png
