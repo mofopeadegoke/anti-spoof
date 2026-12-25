@@ -25,6 +25,7 @@ import torch
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "src"))
 from cnn import load_model, predict_spoof_prob  # noqa: E402
+from download_models import ensure_models  # noqa: E402
 from features import FaceDetector, crop_face  # noqa: E402
 from hybrid import CNN_PART, HYBRID_NAME, HYBRID_THRESHOLD, TEXTURE_PART, hybrid_score, spoof_score  # noqa: E402
 from texture_models import load_texture_models  # noqa: E402
@@ -36,19 +37,26 @@ COMPARE_ALL = "Compare all"
 # ---------- load everything once at startup ----------
 torch.set_num_threads(max(1, min(4, torch.get_num_threads())))
 detector = FaceDetector()
-_texture = load_texture_models(MODELS)   # Gray LBP + SVM, Color LBP + LPQ (same code as training)
-_cnn = load_model(MODELS / "cnn_mobilenetv3.pt")
+try:
+    ensure_models(MODELS)   # first run: download the model files from the GitHub release
+except Exception as e:  # noqa: BLE001  (offline etc.: run with whatever models are present)
+    print(f"Could not download the models ({e}). Starting with the models found in {MODELS}.")
+_texture = load_texture_models(MODELS, skip_missing=True)   # Gray LBP + SVM, Color LBP + LPQ (same code as training)
 
 # name -> (function face_bgr -> P(spoof), decision threshold chosen during training)
-MODEL_FNS = {
-    **{name: (m, m.threshold) for name, m in _texture.items()},
-    CNN_PART: (lambda f: predict_spoof_prob(_cnn, f),
-               json.loads((MODELS / "cnn_threshold.json").read_text())["threshold"]),
-}
+# Only models whose files are in models/ are offered, so a smaller package can ship fewer models.
+MODEL_FNS = {name: (m, m.threshold) for name, m in _texture.items()}
+if (MODELS / "cnn_mobilenetv3.pt").exists():
+    _cnn = load_model(MODELS / "cnn_mobilenetv3.pt")
+    MODEL_FNS[CNN_PART] = (lambda f: predict_spoof_prob(_cnn, f),
+                           json.loads((MODELS / "cnn_threshold.json").read_text())["threshold"])
 # 4th model: LBP + CNN hybrid (src/hybrid.py), the average of the two rescaled scores
-MODEL_FNS[HYBRID_NAME] = (lambda f: hybrid_score(cached(TEXTURE_PART, f), MODEL_FNS[TEXTURE_PART][1],
-                                                 cached(CNN_PART, f), MODEL_FNS[CNN_PART][1]),
-                          HYBRID_THRESHOLD)
+if TEXTURE_PART in MODEL_FNS and CNN_PART in MODEL_FNS:
+    MODEL_FNS[HYBRID_NAME] = (lambda f: hybrid_score(cached(TEXTURE_PART, f), MODEL_FNS[TEXTURE_PART][1],
+                                                     cached(CNN_PART, f), MODEL_FNS[CNN_PART][1]),
+                              HYBRID_THRESHOLD)
+if not MODEL_FNS:
+    raise SystemExit(f"No model files found in {MODELS}")
 MODEL_NAMES = list(MODEL_FNS)
 
 

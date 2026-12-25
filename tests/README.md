@@ -31,12 +31,13 @@ The tests never use dataset or webcam images: faces are synthetic. The one test 
 | NFR3 | No test data in training or threshold choice | train.py opens only training files; thresholds come from CV / validation; official splits checked | `test_models.py`, `test_requirements.py` (NFR3) |
 | NFR4 | Fast enough on a CPU for a live demo | Recorded time per face < 100 ms; live timing < 0.5 s | `test_requirements.py` (NFR4) |
 | NFR5 | Reproducible: seed 42 | Seed present in training and feature code | `test_requirements.py::test_seed_42_everywhere` |
+| NFR6 | App package under 20 MB; models downloaded once and verified | Download checksums equal the evaluated models; a corrupted download is rejected and removed; missing models are skipped | `test_models.py` (NFR6, FR8) |
 
 Model quality on the test sets (HTER, per-attack FAR) and on the webcam clips is verified by
 `src/evaluate.py` and `src/eval_webcam.py`; the tests check that their outputs are complete and
 consistent, not the numbers themselves.
 
-## Code coverage (53 tests, 1 git-only test)
+## Code coverage (57 tests)
 
 | Module | Role | Coverage |
 |---|---|---|

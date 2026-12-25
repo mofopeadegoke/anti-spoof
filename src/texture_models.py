@@ -36,11 +36,15 @@ class TextureModel:
         return float(self.prob_from_features({k: EXTRACTORS[k](face_bgr)[None] for k in self.kinds})[0])
 
 
-def load_texture_models(models_dir, include_parts=False):
-    """name -> TextureModel."""
+def load_texture_models(models_dir, include_parts=False, skip_missing=False):
+    """name -> TextureModel. skip_missing: leave out models whose .joblib files are not there."""
     models_dir = Path(models_dir)
-    thr = json.loads((models_dir / "thresholds.json").read_text())
     specs = {**MAIN, **(PARTS if include_parts else {})}
+    if skip_missing:
+        specs = {n: v for n, v in specs.items() if all((models_dir / f"{k}_svm.joblib").exists() for k in v[0])}
+        if not specs:
+            return {}
+    thr = json.loads((models_dir / "thresholds.json").read_text())
     kinds = {k for ks, _ in specs.values() for k in ks}
     svms = {k: joblib.load(models_dir / f"{k}_svm.joblib") for k in kinds}
     return {name: TextureModel(svms, ks, thr[key]["threshold"]) for name, (ks, key) in specs.items()}

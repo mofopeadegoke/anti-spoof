@@ -101,3 +101,32 @@ def test_thresholds_were_chosen_on_training_or_validation_data():
     c = json.loads((MODELS / "cnn_threshold.json").read_text())
     assert 0 < c["threshold"] < 1
     assert any("val" in k.lower() for k in c)                               # chosen on the validation split
+
+
+@pytest.mark.req("FR8")
+def test_missing_model_files_are_skipped(tmp_path):
+    """A smaller app package may ship only some models; the others are simply not offered."""
+    import shutil
+    for f in ("gray_lbp_svm.joblib", "thresholds.json"):
+        shutil.copy(MODELS / f, tmp_path / f)
+    assert set(load_texture_models(tmp_path, skip_missing=True)) == {"Gray LBP + SVM"}
+    assert load_texture_models(tmp_path / "nothing", skip_missing=True) == {}
+
+
+@pytest.mark.req("NFR6")
+def test_model_download_checksums_match_the_local_models():
+    """The files the app downloads must be exactly the models evaluated in the report."""
+    import download_models as dm
+    for name, digest in dm.MODEL_FILES.items():
+        assert dm.sha256(MODELS / name) == digest, name
+    assert dm.ensure_models(MODELS) == []        # nothing to download when all files are present
+
+
+@pytest.mark.req("NFR6")
+def test_model_download_rejects_a_corrupted_file(tmp_path, monkeypatch):
+    import urllib.request
+    import download_models as dm
+    monkeypatch.setattr(urllib.request, "urlretrieve", lambda url, dest, reporthook=None: Path(dest).write_bytes(b"bad"))
+    with pytest.raises(RuntimeError, match="corrupted"):
+        dm.download("gray_lbp_svm.joblib", tmp_path)
+    assert not any(tmp_path.iterdir())           # nothing half-written is left behind
