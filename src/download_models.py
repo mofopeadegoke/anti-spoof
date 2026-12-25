@@ -12,7 +12,7 @@ from pathlib import Path
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 
 # GitHub release that holds the model files (set when the release is published)
-RELEASE_URL = "https://github.com/OWNER/REPO/releases/download/models-v7"
+RELEASE_URL = "https://github.com/mofopeadegoke/anti-spoof/releases/download/models-v7"
 
 # file -> SHA-256 of the exact file used for the results in the report
 MODEL_FILES = {
