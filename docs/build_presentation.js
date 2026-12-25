@@ -256,7 +256,7 @@ section("1 Planning");
   const rows = [
     ["Dataset licence breach", "High impact", "data/ git-ignored; no dataset image in the app, report or deck", "held"],
     ["Not enough compute", "Medium", "Colab T4, then the laptop RTX 5060; cached features", "held"],
-    ["Test-set leakage", "High impact", "Official splits, grouped CV, thresholds from training data only", "held"],
+    ["Test-set leakage", "High impact", "Official splits, grouped CV, thresholds from training data only; tests found 49 shared images in the official splits (\u2264 0.5 pt HTER)", "held"],
     ["Models learn dataset quirks", "not foreseen", "Found by the webcam test: JPEG, lighting, sharpness; fixed v2\u2013v7", "handled late"],
     ["Small webcam test set", "Medium", "Treated as evidence, not proof; a larger locked set is planned", "open"]];
   s.addTable(tableRows(["Risk", "Rating", "Mitigation", "Outcome"], rows, { size: 13, leftCols: [2], boldRows: [3] }),
@@ -431,7 +431,7 @@ section("5 Testing");
     ["Integration", "One shared code path: frame \u2192 detector \u2192 crop \u2192 features \u2192 model, run end to end in the app."],
     ["System", "Three held-out test sets (11,603 faces): accuracy, FAR, FRR, HTER, TPR, PPV, AUC, per-attack FAR."],
     ["Acceptance", "11 recorded webcam clips (lossless PNG) and live trials in the app by the end user."],
-    ["Regression", "Each version re-run on all tests and kept only if it helped (keep rule); old versions backed up."]];
+    ["Regression", "54 automated pytest tests (88% of the app's code) re-run after every change; each version kept only if it helped."]];
   t.forEach(([h, b], i) => card(s, 0.6 + (i % 3) * 4.1, 1.7 + Math.floor(i / 3) * 2.5, 3.85, 2.25, h, b,
     { badge: i + 1, badgeColor: i < 3 ? C.accent1 : C.accent5, headSize: 16, bodySize: 13, bodyFull: true }));
 }
